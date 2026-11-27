@@ -25,8 +25,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Casa: our own signing key, passed with -PcasaKeystore and -PcasaKeystorePassword
+    signingConfigs {
+        create("casa") {
+            if (project.hasProperty("casaKeystore")) {
+                storeFile = file(project.property("casaKeystore").toString())
+                storePassword = project.property("casaKeystorePassword").toString()
+                keyAlias = "ava-casa"
+                keyPassword = project.property("casaKeystorePassword").toString()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (project.hasProperty("casaKeystore")) signingConfig = signingConfigs.getByName("casa")
+            // Casa: debuggable, so the settings can be read and written with adb run-as
+            isDebuggable = true
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

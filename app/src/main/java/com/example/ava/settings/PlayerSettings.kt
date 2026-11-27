@@ -12,7 +12,9 @@ import javax.inject.Singleton
 
 private const val SETTINGS_FILE_NAME = "player_settings.json"
 
-const val defaultWakeSound = "asset:///sounds/wake_word_triggered.flac"
+// Casa: wake sound shortened to 0.25 s (the original lasts 0.95 s): the echo canceller of the tablet also removes
+// from the microphone the voice said over the sound
+const val defaultWakeSound = "asset:///sounds/wake_word_triggered_corto.flac"
 const val defaultTimerFinishedSound = "asset:///sounds/timer_finished.flac"
 const val defaultErrorSound = "asset:///sounds/error.flac"
 

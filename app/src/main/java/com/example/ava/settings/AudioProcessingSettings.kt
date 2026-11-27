@@ -21,7 +21,9 @@ data class AudioProcessingSettings(
     val speakerphone: Boolean = false,
     // Audio from before the wake word detection sent with the command (ms): covers the delay of the
     // wake word model, so that the start of a command said right after the wake word is kept
-    val preRollMs: Int = 200,
+    // Casa: 1.5 s, so the whole wake word is sent and removed from the transcript by the speech to text
+    // (more reliable than cutting it here), tuned on 27/11/2026
+    val preRollMs: Int = 1500,
 )
 
 private val DEFAULT = AudioProcessingSettings()
